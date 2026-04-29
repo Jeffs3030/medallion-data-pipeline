@@ -1,0 +1,24 @@
+environment: dev
+
+source:
+  jdbc_url: jdbc:sqlserver://source-edt.database.windows.net:1433;database=Source-EDT
+  driver: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  user: EDT-Admin
+  password_secret_scope: kv-edt-scope
+  password_secret_key: sql-pass
+  ingestion_job_table: ingestion_jobs
+
+target:
+  default_schema: edt
+  bronze_suffix: bronze
+  silver_suffix: silver
+  gold_suffix: gold
+
+app:
+  id: edt_app
+  version: 1
+  source_name: standard_source
+
+runtime:
+  notebook_timeout_seconds: 200
+  write_mode: overwrite
